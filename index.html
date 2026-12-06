@@ -1,1 +1,231 @@
-<h1>Bienvenue sur Nexora</h1>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101426;
+  color: white;
+  text-align: center;
+}
+h1 { color: #72a7ff; font-size: 38px; }
+p { color: #c5cce0; }
+.module {
+  background: #202a45;
+  padding: 20px;
+  margin: 14px 0;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.page { display: none; }
+.page.active { display: block; }
+button, select {
+  padding: 13px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button { background: #3979ef; color: white; }
+select { width: 100%; }
+input {
+  width: 90%;
+  padding: 13px;
+  margin: 10px 0;
+}
+.message {
+  background: #202a45;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<section id="home" class="page active">
+<h1>NEXORA</h1>
+<p>Une nouvelle façon de vivre le numérique.</p>
+
+<div class="module" onclick="ouvrir('connect')">💬 NEXORA Connect</div>
+<div class="module" onclick="ouvrir('ai')">🧠 NEXORA AI</div>
+<div class="module" onclick="ouvrir('market')">🛍️ NEXORA Market</div>
+<div class="module" onclick="ouvrir('learn')">🎓 NEXORA Learn</div>
+<div class="module" onclick="ouvrir('world')">🌍 NEXORA World</div>
+</section>
+
+<section id="ai" class="page">
+<button onclick="accueil()">← Accueil</button>
+<h2>🧠 NEXORA AI</h2>
+
+<label for="langue">Choisir la langue :</label>
+<select id="langue">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+<option value="ar">العربية</option>
+<option value="zh">中文</option>
+<option value="de">Deutsch</option>
+</select>
+
+<div id="messages">
+<div class="message">Bonjour ! Bienvenue dans NEXORA AI.</div>
+</div>
+
+<input id="question" placeholder="Écris ton message...">
+<button onclick="envoyer()">Envoyer</button>
+</section>
+
+<section id="connect" class="page">
+<button onclick="accueil()">← Accueil</button>
+<h2>NEXORA Connect</h2>
+<p>Communique et crée des communautés.</p>
+</section>
+
+<section id="market" class="page">
+<button onclick="accueil()">← Accueil</button>
+<h2>NEXORA Market</h2>
+<p>Découvre des produits et des commerces.</p>
+</section>
+
+<section id="learn" class="page">
+<button onclick="accueil()">← Accueil</button>
+<h2>NEXORA Learn</h2>
+<p>Apprends et développe tes connaissances.</p>
+</section>
+
+<section id="world" class="page">
+<button onclick="accueil()">← Accueil</button>
+<h2>NEXORA World</h2>
+<p>Découvre le monde.</p>
+</section>
+
+<script>
+function ouvrir(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function accueil() {
+  ouvrir('home');
+}
+
+function envoyer() {
+  const champ = document.getElementById('question');
+  const texte = champ.value.trim();
+
+  if (!texte) return;
+
+  const messages = document.getElementById('messages');
+  const langue = document.getElementById('langue').value;
+  const question = texte.toLowerCase();
+
+  const message = document.createElement('div');
+  message.className = 'message';
+  message.textContent = 'Toi : ' + texte;
+  messages.appendChild(message);
+
+  let reponse = '';
+
+  const salutations = [
+    'bonjour', 'salut', 'hello', 'hi', 'bonsoir', 'good morning'
+  ];
+
+  const presentation = [
+    'qui es-tu', 'qui es tu', 'ton nom', 'what is your name'
+  ];
+
+  const capacites = [
+    'que peux-tu faire', 'que peux tu faire', 'what can you do'
+  ];
+
+  const remerciements = [
+    'merci', 'thank you', 'thanks', 'gracias', 'obrigado'
+  ];
+
+  if (salutations.some(m => question.includes(m))) {
+    const choix = {
+      fr: "Bonjour ! Bienvenue dans NEXORA AI. Comment puis-je t'aider ?",
+      en: "Hello! Welcome to NEXORA AI. How can I help you?",
+      es: "¡Hola! Bienvenido a NEXORA AI. ¿Cómo puedo ayudarte?",
+      pt: "Olá! Bem-vindo ao NEXORA AI. Como posso ajudar?",
+      ar: "مرحباً! أهلاً بك في NEXORA AI. كيف يمكنني مساعدتك؟",
+      zh: "你好！欢迎使用 NEXORA AI。我能怎样帮助你？",
+      de: "Hallo! Willkommen bei NEXORA AI. Wie kann ich dir helfen?"
+    };
+    reponse = choix[langue] || choix.fr;
+
+  } else if (presentation.some(m => question.includes(m))) {
+    const choix = {
+      fr: "Je suis NEXORA AI, ton assistant numérique en développement.",
+      en: "I am NEXORA AI, your digital assistant in development.",
+      es: "Soy NEXORA AI, tu asistente digital en desarrollo.",
+      pt: "Sou NEXORA AI, o teu assistente digital em desenvolvimento.",
+      ar: "أنا NEXORA AI، مساعدك الرقمي قيد التطوير.",
+      zh: "我是 NEXORA AI，你的数字助手，目前仍在开发中。",
+      de: "Ich bin NEXORA AI, dein digitaler Assistent in Entwicklung."
+    };
+    reponse = choix[langue] || choix.fr;
+
+  } else if (capacites.some(m => question.includes(m))) {
+    const choix = {
+      fr: "Je peux reconnaître certaines questions, répondre aux salutations et t'aider à découvrir NEXORA.",
+      en: "I can recognize some questions, answer greetings and help you discover NEXORA.",
+      es: "Puedo reconocer algunas preguntas, responder saludos y ayudarte a descubrir NEXORA.",
+      pt: "Posso reconhecer algumas perguntas, responder a saudações e ajudar-te a descobrir NEXORA.",
+      ar: "يمكنني فهم بعض الأسئلة والرد على التحيات ومساعدتك في اكتشاف NEXORA.",
+      zh: "我可以识别一些问题、回应问候，并帮助你了解 NEXORA。",
+      de: "Ich kann einige Fragen erkennen, Begrüßungen beantworten und dir NEXORA vorstellen."
+    };
+    reponse = choix[langue] || choix.fr;
+
+  } else if (remerciements.some(m => question.includes(m))) {
+    const choix = {
+      fr: "Avec plaisir ! Je suis là pour t'aider.",
+      en: "You're welcome! I'm here to help.",
+      es: "¡De nada! Estoy aquí para ayudarte.",
+      pt: "De nada! Estou aqui para ajudar.",
+      ar: "على الرحب والسعة! أنا هنا لمساعدتك.",
+      zh: "不客气！我在这里帮助你。",
+      de: "Gern geschehen! Ich bin hier, um dir zu helfen."
+    };
+    reponse = choix[langue] || choix.fr;
+
+  } else {
+    const choix = {
+      fr: "Je n'ai pas encore appris à répondre à cette question. Essaie une autre formulation !",
+      en: "I haven't learned to answer that question yet. Try asking another way!",
+      es: "Todavía no he aprendido a responder esa pregunta. ¡Prueba de otra manera!",
+      pt: "Ainda não aprendi a responder a essa pergunta. Tenta perguntar de outra forma!",
+      ar: "لم أتعلم الإجابة عن هذا السؤال بعد. حاول صياغته بطريقة أخرى!",
+      zh: "我还没有学会回答这个问题。请换一种方式提问！",
+      de: "Ich habe noch nicht gelernt, diese Frage zu beantworten. Versuche es anders!"
+    };
+    reponse = choix[langue] || choix.fr;
+  }
+
+  const resultat = document.createElement('div');
+  resultat.className = 'message';
+  resultat.textContent = 'NEXORA AI : ' + reponse;
+  messages.appendChild(resultat);
+
+  champ.value = '';
+}
+</script>
+
+</body>
+  </html>
+                            
